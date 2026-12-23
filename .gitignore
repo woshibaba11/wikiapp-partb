@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# Local H2 database files (created automatically on first run)
+data/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

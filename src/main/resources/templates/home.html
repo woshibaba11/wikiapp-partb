@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('MP Wiki - Home')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container">
+    <!-- Hero card: greeting changes for guests, members and administrators -->
+    <section class="hero-card">
+        <p class="eyebrow">A PLACE TO LEARN AND SHARE</p>
+        <h1 th:text="${currentUser != null ? 'Welcome to MP Wiki, ' + currentUser : 'Welcome to MP Wiki'}">
+            Welcome to MP Wiki
+        </h1>
+        <p class="hero-text">Explore practical guides, ideas, and notes from the community.</p>
+        <a class="btn btn-light" th:href="@{/articles}">Browse all articles</a>
+    </section>
+
+    <!-- Recent articles: each card shows a ~140 character preview and a Read more link -->
+    <section class="recent-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">FRESH FROM THE COMMUNITY</p>
+                <h2>Recent articles</h2>
+            </div>
+            <a class="view-all" th:href="@{/articles}">View all articles &rarr;</a>
+        </div>
+
+        <div class="card-grid">
+            <article class="article-card" th:each="article : ${recentArticles}">
+                <span class="pill" th:text="${article.category.name}">Community</span>
+                <h3 th:text="${article.title}">Article title</h3>
+                <p th:text="${article.excerpt}">Article preview...</p>
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+            </article>
+
+            <p class="empty-state" th:if="${#lists.isEmpty(recentArticles)}">No articles have been published yet.</p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

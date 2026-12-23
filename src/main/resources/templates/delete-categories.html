@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete categories - MP Wiki')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="hero-card compact">
+        <p class="eyebrow">ADMIN CONSOLE</p>
+        <h1>Delete categories</h1>
+        <p class="hero-text">Remove categories that are no longer needed. Categories that still contain articles are protected.</p>
+    </section>
+
+    <div th:replace="~{fragments :: flashMessages}"></div>
+
+    <div class="delete-list">
+        <article class="delete-row" th:each="category : ${categories}"
+                 th:with="articleCount=${articleCounts[category.id] ?: 0}">
+            <div class="delete-row-main">
+                <span class="pill" th:text="${category.name}">Category</span>
+                <p th:if="${articleCount > 0}" th:text="|${articleCount} article(s) still belong to this category, so it cannot be deleted yet.|">
+                    1 article still belongs to this category.
+                </p>
+                <p th:if="${articleCount == 0}">This category is empty and can be deleted.</p>
+            </div>
+            <!-- data-confirm makes app.js ask for confirmation before submitting -->
+            <form method="post" th:action="@{/admin/categories/{id}/delete(id=${category.id})}"
+                  th:attr="data-confirm=${'Delete the category &quot;' + category.name + '&quot;?'}">
+                <button type="submit" class="btn btn-danger-soft">Delete</button>
+            </form>
+        </article>
+
+        <p class="empty-state" th:if="${#lists.isEmpty(categories)}">There are no categories to delete.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

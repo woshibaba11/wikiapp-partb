@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Confirm deletion - MP Wiki')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container narrow">
+    <a class="back-link" th:href="@{/admin/articles/delete}">&larr; Back to articles</a>
+
+    <!-- Confirmation step: the article is only deleted when the form is submitted -->
+    <section class="confirm-card">
+        <p class="eyebrow">ADMIN CONSOLE</p>
+        <h1>Confirm deletion</h1>
+        <p class="hero-text">Are you sure you want to delete this article? This action cannot be undone.</p>
+
+        <div class="confirm-item" th:text="${article.title}">Article title</div>
+
+        <form method="post" th:action="@{/admin/articles/{id}/delete(id=${article.id})}">
+            <div class="form-actions">
+                <a class="btn btn-secondary" th:href="@{/admin/articles/delete}">Cancel</a>
+                <button type="submit" class="btn btn-danger-soft">Yes, delete article</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

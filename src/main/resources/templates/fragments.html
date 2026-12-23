@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--
+  Shared Thymeleaf fragments: <head>, navigation bar, flash messages and footer.
+  Every page pulls these in, so the navigation and the web master footer stay
+  consistent and are defined only once.
+-->
+
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle}">MP Wiki</title>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<!-- Navigation pane shown on every page -->
+<header th:fragment="navbar" class="site-header">
+    <div class="nav-container">
+        <a class="brand" th:href="@{/home}">
+            <img class="brand-logo" th:src="@{/images/logo.png}" alt="MP Wiki logo"/>
+            <span>MP Wiki</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/home}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+            <!-- Admin links are only rendered for a signed-in administrator -->
+            <a th:if="${isAdmin}" th:href="@{/admin}">Admin</a>
+            <a th:if="${isAdmin}" th:href="@{/admin/users}">Users</a>
+            <a th:if="${isAdmin}" th:href="@{/admin/register}">Add Admin</a>
+        </nav>
+
+        <div class="nav-account">
+            <th:block th:if="${currentUser != null}">
+                <span class="nav-username" th:text="${currentUser}">User</span>
+                <a th:href="@{/logout}">Log out</a>
+            </th:block>
+            <th:block th:if="${currentUser == null}">
+                <a th:href="@{/login}">Sign In</a>
+                <a th:href="@{/register}">Register</a>
+            </th:block>
+        </div>
+    </div>
+</header>
+
+<!-- Success / error messages passed through RedirectAttributes -->
+<div th:fragment="flashMessages" class="page-message">
+    <div class="alert alert-success" th:if="${message != null}" th:text="${message}">Message</div>
+    <div class="alert alert-error" th:if="${error != null}" th:text="${error}">Error</div>
+</div>
+
+<!-- Footer with the web master's name, required on all pages -->
+<footer th:fragment="footer" class="site-footer">
+    <p>MP Wiki - Read, Know, Learn.</p>
+    <p>Web Master: <strong>Weisheng He</strong> (S1580664) | BIT235 Object Oriented Programming</p>
+</footer>
+
+</body>
+</html>

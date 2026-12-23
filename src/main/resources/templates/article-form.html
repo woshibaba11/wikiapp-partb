@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${pageTitle})}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container narrow">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="form-card">
+        <p class="eyebrow">ARTICLE MANAGEMENT</p>
+        <h1 th:text="${mode == 'edit'} ? 'Edit article' : 'Create article'">Create article</h1>
+
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <!-- One form is shared by "Create article" and "Edit article" -->
+        <form id="articleForm" method="post" th:attr="data-confirm=${mode == 'edit'} ? 'Save changes to this article?' : 'Create this article?'"
+              th:action="${mode == 'edit'} ? @{/admin/articles/{id}(id=${articleId})} : @{/admin/articles}">
+
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" th:value="${formTitle}" required
+                   minlength="3" maxlength="150" placeholder="e.g. Getting started with Java" autofocus/>
+
+            <label for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" required>
+                <option value="">Choose a category</option>
+                <option th:each="category : ${categories}" th:value="${category.id}"
+                        th:text="${category.name}"
+                        th:selected="${formCategoryId == #strings.toString(category.id)}">Community</option>
+                <option value="new" th:selected="${formCategoryId == 'new'}">Create a new category</option>
+            </select>
+
+            <!-- Revealed by app.js when "Create a new category" is chosen -->
+            <div class="new-category-box" id="newCategoryBox" th:hidden="${formCategoryId != 'new'}">
+                <label for="newCategoryName">Create a new category</label>
+                <input type="text" id="newCategoryName" name="newCategoryName" maxlength="40"
+                       placeholder="e.g. Business" th:disabled="${formCategoryId != 'new'}"/>
+            </div>
+
+            <label for="content">Article content</label>
+            <textarea id="content" name="content" rows="10" required minlength="10" maxlength="10000"
+                      placeholder="Write the full article..." th:text="${formContent}"></textarea>
+            <p class="hint">Write the full article. Headings and paragraphs help readers follow the ideas.</p>
+
+            <!-- JavaScript validation message (see app.js) -->
+            <p class="field-error" id="articleError" role="alert"></p>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" th:href="@{/admin}">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save article</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

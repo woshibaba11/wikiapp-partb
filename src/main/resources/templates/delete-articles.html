@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete articles - MP Wiki')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="hero-card compact">
+        <p class="eyebrow">ADMIN CONSOLE</p>
+        <h1>Delete articles</h1>
+        <p class="hero-text">Remove articles that are no longer needed. This action cannot be undone.</p>
+    </section>
+
+    <div th:replace="~{fragments :: flashMessages}"></div>
+
+    <!-- Each Delete button opens a confirmation page before anything is removed -->
+    <div class="delete-list">
+        <article class="delete-row" th:each="article : ${articles}">
+            <div class="delete-row-main">
+                <span class="pill" th:text="${article.category.name}">Category</span>
+                <h3 th:text="${article.title}">Article title</h3>
+                <p th:text="${article.excerpt}">Article preview...</p>
+            </div>
+            <a class="btn btn-danger-soft" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+        </article>
+
+        <p class="empty-state" th:if="${#lists.isEmpty(articles)}">There are no articles to delete.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

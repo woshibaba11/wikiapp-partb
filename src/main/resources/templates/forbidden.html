@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Access denied - MP Wiki')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="auth-main">
+    <section class="auth-card">
+        <img class="auth-logo" th:src="@{/images/logo.png}" alt="MP Wiki logo"/>
+        <h1>Access denied</h1>
+        <p class="auth-tagline">You are signed in, but this area is for administrators only.</p>
+        <a class="btn btn-primary btn-block" th:href="@{/home}">Back to home</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

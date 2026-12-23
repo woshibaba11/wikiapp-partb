@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('MP Wiki - Login')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="auth-main">
+    <section class="auth-card">
+        <img class="auth-logo" th:src="@{/images/logo.png}" alt="MP Wiki logo"/>
+        <h1>Sign in failed</h1>
+        <p class="auth-tagline">We could not verify those details.</p>
+
+        <div class="alert alert-error" th:text="${errorMessage}">
+            Invalid username or password. Please check your details and try again.
+        </div>
+
+        <p class="auth-switch" th:if="${enteredUsername != null and !enteredUsername.isBlank()}">
+            Username entered: <strong th:text="${enteredUsername}">user</strong>
+        </p>
+
+        <a class="btn btn-primary btn-block" th:href="@{/login}">Back to sign in</a>
+        <p class="auth-switch">New to MP Wiki? <a th:href="@{/register}">Create an account</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

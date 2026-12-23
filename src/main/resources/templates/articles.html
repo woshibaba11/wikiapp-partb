@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Articles - MP Wiki')}"></head>
+<body>
+
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="page-container">
+    <!-- Page heading: changes to "Articles in <category>" when a category is selected -->
+    <section class="hero-card compact library-head">
+        <p class="eyebrow">THE KNOWLEDGE LIBRARY</p>
+        <h1 th:text="${activeCategory != null ? 'Articles in ' + activeCategory : 'All articles'}">All articles</h1>
+        <p class="hero-text">Browse articles and follow a category to explore related topics.</p>
+    </section>
+
+    <div th:replace="~{fragments :: flashMessages}"></div>
+
+    <!-- Search box: sends the keyword to the current page (all articles or one category) -->
+    <form class="search-card" method="get"
+          th:action="${activeCategory != null} ? @{/categories/{name}(name=${activeCategory})} : @{/articles}">
+        <div class="search-copy">
+            <h2>Find something to learn</h2>
+            <p>Search article titles, content, and categories.</p>
+        </div>
+        <div class="search-controls">
+            <input type="search" name="q" th:value="${query}" placeholder="Try a topic or keyword"
+                   maxlength="80" aria-label="Search articles"/>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a class="btn btn-secondary" th:if="${query != null and !query.isBlank()}"
+               th:href="${activeCategory != null} ? @{/categories/{name}(name=${activeCategory})} : @{/articles}">Clear</a>
+        </div>
+    </form>
+
+    <!-- Category filter pills -->
+    <div class="filter-row" aria-label="Filter by category">
+        <a class="pill filter-pill" th:classappend="${activeCategory == null} ? ' active' : ''"
+           th:href="@{/articles}">All</a>
+        <a class="pill filter-pill" th:each="category : ${categories}"
+           th:classappend="${activeCategory != null and activeCategory.equalsIgnoreCase(category.name)} ? ' active' : ''"
+           th:href="@{/categories/{name}(name=${category.name})}" th:text="${category.name}">Community</a>
+    </div>
+
+    <!-- Article list -->
+    <div class="article-list">
+        <article class="article-row" th:each="article : ${articles}">
+            <div class="article-row-main">
+                <span class="pill" th:text="${article.category.name}">Community</span>
+                <h3 th:text="${article.title}">Article title</h3>
+                <p th:text="${article.excerpt}">Article preview...</p>
+            </div>
+            <a class="read-article" th:href="@{/articles/{id}(id=${article.id})}">Read article &rarr;</a>
+        </article>
+
+        <p class="empty-state" th:if="${#lists.isEmpty(articles)}"
+           th:text="${query != null and !query.isBlank()} ? 'No articles match your search.' : 'No articles have been published yet.'">
+            No articles found.
+        </p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
